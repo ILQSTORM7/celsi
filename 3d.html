@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chelsea Ultimate 3D</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#0a1f44;
+    color:white;
+    overflow-x:hidden;
+    font-family:Arial;
+}
+
+/* 3D CARD */
+.card3d{
+    width:300px;
+    height:200px;
+    margin:auto;
+    perspective:1000px;
+}
+
+.card3d-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:1s;
+}
+
+.card3d:hover .card3d-inner{
+    transform:rotateY(180deg);
+}
+
+.card3d-front, .card3d-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.card3d-front{
+    background:#034694;
+}
+
+.card3d-back{
+    background:#02122b;
+    transform:rotateY(180deg);
+}
+
+/* RAIN */
+.rain{
+    position:fixed;
+    width:2px;
+    height:15px;
+    background:white;
+    opacity:0.4;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+    }
+}
+
+/* SCORE */
+.score{
+    font-size:35px;
+    font-weight:bold;
+}
+
+/* GAME AREA */
+#gameArea{
+    height:250px;
+    background:#012;
+    border-radius:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.ball{
+    position:absolute;
+    font-size:35px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body class="text-center">
+
+<div class="container py-5">
+
+<h1>🏆 Champions League Mode</h1>
+
+<div class="score my-3">
+Chelsea <span id="p1">0</span> -
+<span id="p2">0</span> Real Madrid
+</div>
+
+<button class="btn btn-primary m-2" onclick="goal(1)">Chelsea Qol</button>
+<button class="btn btn-danger m-2" onclick="goal(2)">Real Madrid Qol</button>
+
+<hr>
+
+<h2>🎮 2 Nəfərlik Mini Oyun</h2>
+<p>Kim daha çox top tutsa qalibdir!</p>
+<button class="btn btn-success" onclick="startGame()">Oyunu Başlat</button>
+
+<div id="gameArea" class="my-3"></div>
+<h4>Oyun Hesabı: <span id="gameScore">0</span></h4>
+
+<hr>
+
+<h2>🏟 3D Stadion Kartı</h2>
+<div class="card3d">
+<div class="card3d-inner">
+<div class="card3d-front">
+Stamford Bridge
+</div>
+<div class="card3d-back">
+Capacity: 40,000<br>
+London
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="crowd" src="https://www.soundjay.com/human/crowd-cheer-01.mp3" loop></audio>
+<audio id="goalSound" src="https://www.soundjay.com/soccer/soccer-goal-1.mp3"></audio>
+
+<script>
+/* SCORE SYSTEM */
+let s1=0;
+let s2=0;
+
+function goal(player){
+if(player==1){
+s1++;
+document.getElementById("goalSound").play();
+}else{
+s2++;
+}
+document.getElementById("p1").innerText=s1;
+document.getElementById("p2").innerText=s2;
+}
+
+/* MINI GAME */
+let gameScore=0;
+let interval;
+
+function startGame(){
+gameScore=0;
+document.getElementById("gameScore").innerText=0;
+document.getElementById("crowd").play();
+
+let area=document.getElementById("gameArea");
+area.innerHTML="";
+
+interval=setInterval(()=>{
+let ball=document.createElement("div");
+ball.classList.add("ball");
+ball.innerText="⚽";
+ball.style.top=Math.random()*200+"px";
+ball.style.left=Math.random()*90+"%";
+
+ball.onclick=function(){
+gameScore++;
+document.getElementById("gameScore").innerText=gameScore;
+document.getElementById("goalSound").play();
+ball.remove();
+}
+
+area.appendChild(ball);
+setTimeout(()=>{ball.remove();},1000);
+
+},700);
+
+setTimeout(()=>{
+clearInterval(interval);
+alert("Oyun bitdi! Hesab: "+gameScore);
+},10000);
+}
+
+/* RAIN EFFECT */
+function createRain(){
+for(let i=0;i<100;i++){
+let drop=document.createElement("div");
+drop.classList.add("rain");
+drop.style.left=Math.random()*100+"%";
+drop.style.animationDuration=(Math.random()*1+0.5)+"s";
+drop.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(drop);
+}
+}
+
+createRain();
+</script>
+
+</body>
+</html>

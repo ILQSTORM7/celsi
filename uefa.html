@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chelsea Champions Mode</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#0a1f44;
+    color:white;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+/* NAVBAR */
+.navbar{background:#034694}
+
+/* HERO */
+.hero{
+    height:60vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1522778119026-d647f0596c20') center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+.hero h1{
+    font-size:55px;
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{ text-shadow:0 0 10px white;}
+    to{ text-shadow:0 0 30px #00aaff;}
+}
+
+/* SCORE */
+.scoreboard{
+    font-size:40px;
+    font-weight:bold;
+}
+
+/* 2 PLAYER GAME */
+#field{
+    width:100%;
+    height:250px;
+    background:#012;
+    position:relative;
+    overflow:hidden;
+    border-radius:15px;
+}
+.player{
+    width:80px;
+    height:20px;
+    background:white;
+    position:absolute;
+    bottom:10px;
+}
+#p1{ left:20%; background:blue;}
+#p2{ left:60%; background:red;}
+
+.ball{
+    position:absolute;
+    top:50px;
+    left:50%;
+    font-size:30px;
+    animation:spin 1s linear infinite;
+}
+@keyframes spin{
+    from{transform:rotateY(0deg);}
+    to{transform:rotateY(360deg);}
+}
+
+/* RAIN */
+.rain{
+    position:absolute;
+    width:2px;
+    height:15px;
+    background:lightblue;
+    animation:fall 0.7s linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-100px);}
+    to{transform:translateY(600px);}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark">
+<div class="container">
+<a class="navbar-brand fw-bold">CHELSEA CHAMPIONS MODE</a>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>UEFA Champions League Mode 🏆</h1>
+<p>The Pride of London</p>
+</div>
+</section>
+
+<div class="container text-center py-4">
+<div class="scoreboard">
+Chelsea <span id="cScore">0</span> - 
+<span id="eScore">0</span> Real Madrid
+</div>
+<button class="btn btn-light m-2" onclick="goal('c')">Chelsea Qol</button>
+<button class="btn btn-danger m-2" onclick="goal('e')">Real Madrid Qol</button>
+</div>
+
+<div class="container text-center">
+<h3>🎮 2 Nəfərlik Mini Oyun</h3>
+<p>P1: A/D | P2: ←/→</p>
+<div id="field">
+<div id="p1" class="player"></div>
+<div id="p2" class="player"></div>
+<div id="ball" class="ball">⚽</div>
+</div>
+</div>
+
+<audio id="crowd" src="https://www.soundjay.com/human/crowd-cheer-01.mp3" loop></audio>
+<audio id="goalSound" src="https://www.soundjay.com/soccer/soccer-goal-1.mp3"></audio>
+
+<script>
+/* SCORE SYSTEM */
+let c=0,e=0;
+function goal(team){
+if(team=='c'){c++; document.getElementById("cScore").innerText=c;}
+else{e++; document.getElementById("eScore").innerText=e;}
+document.getElementById("goalSound").play();
+}
+
+/* CROWD SOUND AUTO */
+document.getElementById("crowd").volume=0.3;
+document.getElementById("crowd").play();
+
+/* 2 PLAYER CONTROL */
+let p1=document.getElementById("p1");
+let p2=document.getElementById("p2");
+
+document.addEventListener("keydown",function(e){
+let step=20;
+
+if(e.key=="a") p1.style.left=(p1.offsetLeft-step)+"px";
+if(e.key=="d") p1.style.left=(p1.offsetLeft+step)+"px";
+
+if(e.key=="ArrowLeft") p2.style.left=(p2.offsetLeft-step)+"px";
+if(e.key=="ArrowRight") p2.style.left=(p2.offsetLeft+step)+"px";
+});
+
+/* RAIN EFFECT */
+function createRain(){
+for(let i=0;i<100;i++){
+let drop=document.createElement("div");
+drop.classList.add("rain");
+drop.style.left=Math.random()*window.innerWidth+"px";
+drop.style.animationDuration=(0.5+Math.random())+"s";
+document.body.appendChild(drop);
+}
+}
+createRain();
+</script>
+
+<a href="3d.html">CELSI</a>
+<a href="uefa.html">UEFA CELSI</a>
+</body>
+</html>
